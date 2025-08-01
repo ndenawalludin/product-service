@@ -1,0 +1,16 @@
+quarkus:
+  http:
+    port: 8081
+
+kafka:
+  bootstrap:
+    servers: localhost:9092
+
+mp:
+  messaging:
+    outgoing:
+      products-out-producer:
+        connector: smallrye-kafka
+        topic: products-in
+        value:
+          serializer: io.quarkus.kafka.client.serialization.JsonbSerializer

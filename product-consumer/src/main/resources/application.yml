@@ -1,0 +1,33 @@
+kafka:
+  bootstrap:
+    servers: localhost:9092
+
+mp:
+  messaging:
+    incoming:
+      products-in:
+        connector: smallrye-kafka
+        topic: products-in
+        auto:
+          offset:
+            reset: earliest
+        value:
+          deserializer: com.product.service.consumer
+    outgoing:
+      products-out:
+        connector: smallrye-kafka
+        topic: products-out
+        value:
+          serializer: io.quarkus.kafka.client.serialization.JsonbSerializer
+
+quarkus:
+  datasource:
+    db-kind: postgresql
+    username: user
+    password: password
+    jdbc:
+      url: jdbc:postgresql://localhost:5432/mydatabase
+
+  hibernate-orm:
+    database:
+      generation: drop-and-create
